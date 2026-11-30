@@ -79,8 +79,6 @@ link .hunk/config.toml "$HOME/.config/hunk/config.toml"
 link .mise/config.toml "$HOME/.config/mise/config.toml"
 link .pi/agent/AGENTS.md "$HOME/.pi/agent/AGENTS.md"
 link .pi/agent/settings.json "$HOME/.pi/agent/settings.json"
-# pi-plan-modeはシンボリックリンクされた設定ファイルを読み込めないため、通常ファイルとして配置する
-copy_file .pi/agent/pi-plan-mode.json "$HOME/.pi/agent/pi-plan-mode.json"
 link .pi/agent/models.json "$HOME/.pi/agent/models.json"
 link .pi/agent/agents/readonly-workflow-reviewer.md "$HOME/.pi/agent/agents/readonly-workflow-reviewer.md"
 link .pi/agent/extensions/copy-command.ts "$HOME/.pi/agent/extensions/copy-command.ts"
