@@ -17,7 +17,8 @@
     "npm:@pi-plugins/usage",
     "npm:pi-manage-dirs",
     "npm:pi-web-access",
-    "npm:@justjoshn/pi-xai-oauth"
+    "npm:@justjoshn/pi-xai-oauth",
+    "git:github.com/michael-denyer/pstack-claude"
   ],
   "subagents": {
     "defaultModel": "anthropic/claude-opus-5-5",
