@@ -10,6 +10,26 @@
           "contextWindow": 1050000
         }
       }
+    },
+    "lamq": {
+      "baseUrl": "http://127.0.0.1:11480/v1",
+      "api": "openai-completions",
+      "apiKey": "dummy",
+      "models": [
+        {
+          "id": "qwen4-lamq-11.4",
+          "name": "Qwen4-35B-A3B LookAtMyQuant 11.4GB (local)",
+          "reasoning": true,
+          "contextWindow": 65536,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
     }
   }
 }
