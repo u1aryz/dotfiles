@@ -57,11 +57,11 @@
     "keepRecentTokens": 65536
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "51.1.1",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "52.0.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@justjoshn/pi-xai-oauth\",\"scope\":\"user\"}": "0.1.6",
-    "{\"source\":\"npm:@pi-plugins/usage\",\"scope\":\"user\"}": "0.8.5"
+    "{\"source\":\"npm:@pi-plugins/usage\",\"scope\":\"user\"}": "0.8.6"
   },
   "radiusIntroShown": true
 }
