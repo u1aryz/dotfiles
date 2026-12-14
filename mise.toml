@@ -1,10 +1,12 @@
 [tools]
 tombi = "latest"
 prettier = "latest"
+stylua = "latest"
 
 [tasks.format]
 run = [
   "find .fish -type f -name '*.fish' -exec fish_indent -w {} +",
   "tombi format --offline",
   "prettier --write '**/*.json' '!.pi/projects/**'",
+  "git ls-files -z '*.lua' | xargs -0 stylua",
 ]

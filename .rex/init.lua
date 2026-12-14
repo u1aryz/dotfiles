@@ -36,7 +36,9 @@ local function find_tab(view, block_id)
 	for _, win in ipairs(view.windows or {}) do
 		for _, layer in ipairs(win.layers or {}) do
 			for _, b in ipairs(layer.blocks or {}) do
-				if b.block_id == block_id then return win end
+				if b.block_id == block_id then
+					return win
+				end
 			end
 		end
 	end
@@ -47,7 +49,9 @@ end
 local function count_tiled_blocks(win)
 	local count = 0
 	for _, layer in ipairs(win and win.layers or {}) do
-		if layer.kind == "tiled" then count = count + #(layer.blocks or {}) end
+		if layer.kind == "tiled" then
+			count = count + #(layer.blocks or {})
+		end
 	end
 	return count
 end
@@ -55,8 +59,12 @@ end
 -- pwd の file://host/path 形式からローカルパスを取り出す (%XX はデコードする)
 local function local_path(url)
 	local path = url:match("^file://[^/]*(/.*)$")
-	if not path then return nil end
-	return (path:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
+	if not path then
+		return nil
+	end
+	return (path:gsub("%%(%x%x)", function(h)
+		return string.char(tonumber(h, 16))
+	end))
 end
 
 -- ブロックの作業ディレクトリ (取れなければ nil) を返す
@@ -76,8 +84,12 @@ rex.action({
 		-- (Rex.app の Autobalance Splits が有効だと 0.5 に戻されるため、無効にしておく)
 		local pi_ratio = 0.6
 		local view, err = rex.session.view({})
-		if not view then error(err, 0) end
-		if count_tiled_blocks(find_tab(view, pi)) ~= 1 then error("ペインが1つのタブでのみ実行できます", 0) end
+		if not view then
+			error(err, 0)
+		end
+		if count_tiled_blocks(find_tab(view, pi)) ~= 1 then
+			error("ペインが1つのタブでのみ実行できます", 0)
+		end
 
 		-- 現在のペインの作業ディレクトリを新しいペインに引き継ぐ (取れなければホーム)
 		local cwd = block_cwd(pi)
@@ -99,13 +111,17 @@ rex.action({
 				ratio = ratio,
 			})
 			local id = res and res.block_ids and res.block_ids[1]
-			if not id then return nil, split_err or "ペインを作成できませんでした" end
+			if not id then
+				return nil, split_err or "ペインを作成できませんでした"
+			end
 			return id
 		end
 
 		-- 右側に hunk 用ペイン、左側の下にプロンプト用ペインを作る
 		local hunk, hunk_err = split("horizontal", shell("hunk diff\r"))
-		if not hunk then error(hunk_err, 0) end
+		if not hunk then
+			error(hunk_err, 0)
+		end
 		local prompt, prompt_err = split("vertical", shell(), pi_ratio)
 		if not prompt then
 			-- 中途半端な構成を残さないよう hunk 用ペインを閉じる
@@ -114,7 +130,9 @@ rex.action({
 		end
 
 		local _, write_err = rex.block.call(terminal, "write", { block_id = pi, data = "pi\r" })
-		if write_err then error(write_err, 0) end
+		if write_err then
+			error(write_err, 0)
+		end
 		-- フォーカスは左上 (pi)
 		rex.session.focus_block({ block_id = pi })
 	end,
@@ -130,9 +148,13 @@ rex.action({
 	run = function(ctx)
 		local sid = ctx.session_id
 		local view, err = rex.session.view({})
-		if not view then error(err, 0) end
+		if not view then
+			error(err, 0)
+		end
 		local win = find_tab(view, ctx.block_id)
-		if not win then error("現在のタブが見つかりません", 0) end
+		if not win then
+			error("現在のタブが見つかりません", 0)
+		end
 
 		-- 表示中のフロートがあれば閉じる
 		for _, layer in ipairs(win.layers or {}) do
@@ -156,7 +178,9 @@ rex.action({
 				options = { cwd = block_cwd(ctx.block_id), command = { "herdr-file-viewer" } },
 			}),
 		})
-		if layer_err then error(layer_err, 0) end
+		if layer_err then
+			error(layer_err, 0)
+		end
 	end,
 })
 rex.bind("ctrl+b>shift+f", "file_viewer_float")
