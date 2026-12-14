@@ -28,7 +28,7 @@ rex.bind("alt+down", "pane.focus.down")
 rex.bind("alt+up", "pane.focus.up")
 rex.bind("alt+right", "pane.focus.right")
 
--- pi + プロンプト + hunk の3ペイン構成 (hunk_layout) 用
+-- pi + プロンプト + herdr-file-viewer の3ペイン構成 (hunk_layout) 用
 local terminal = "com.superlogical.terminal"
 
 -- 指定ブロックを含むタブ (rex の window) のタイル内ブロック数を返す
@@ -55,11 +55,11 @@ local function local_path(url)
 	return (path:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
 end
 
--- prefix (ctrl+b) + shift+h で現在のタブを左上にpi、左下にプロンプト、右にhunkの構成にする
+-- prefix (ctrl+b) + shift+h で現在のタブを左上にpi、左下にプロンプト、右にherdr-file-viewerの構成にする
 -- (ペインが1つのタブでのみ動作する)
 rex.action({
 	name = "hunk_layout",
-	title = "pi + プロンプト + hunk の3ペイン構成",
+	title = "pi + プロンプト + herdr-file-viewer の3ペイン構成",
 	run = function(ctx)
 		local sid, pi = ctx.session_id, ctx.block_id
 		-- pi を広めに取るため、上側 (pi) に 6 割を割り当てる
@@ -94,13 +94,13 @@ rex.action({
 			return id
 		end
 
-		-- 右側に hunk 用ペイン、左側の下にプロンプト用ペインを作る
-		local hunk, hunk_err = split("horizontal", shell("hunk diff\r"))
-		if not hunk then error(hunk_err, 0) end
+		-- 右側に herdr-file-viewer 用ペイン、左側の下にプロンプト用ペインを作る
+		local viewer, viewer_err = split("horizontal", shell("herdr-file-viewer\r"))
+		if not viewer then error(viewer_err, 0) end
 		local prompt, prompt_err = split("vertical", shell(), pi_ratio)
 		if not prompt then
-			-- 中途半端な構成を残さないよう hunk 用ペインを閉じる
-			rex.call("block.close", { session_id = sid, block_id = hunk })
+			-- 中途半端な構成を残さないよう herdr-file-viewer 用ペインを閉じる
+			rex.call("block.close", { session_id = sid, block_id = viewer })
 			error(prompt_err, 0)
 		end
 

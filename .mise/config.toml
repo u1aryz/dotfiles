@@ -8,6 +8,7 @@ pnpm = { version = "latest", auto_update = true }
 # 非公開リポジトリの認証は、シェル環境のない更新サービスでも動的に取得する
 "github:u1aryz/ffprompt" = { version = "latest", auto_update = true, install_env = { GITHUB_API_TOKEN = "{{ exec(command='gh auth token 2>/dev/null || true') }}" } }
 "github:u1aryz/grabz" = { version = "latest", auto_update = true }
+"github:smarzban/herdr-file-viewer" = { version = "latest", auto_update = true }
 "go:github.com/mattn/speedc" = { version = "latest", auto_update = true }
 "npm:@aikidosec/safe-chain" = { version = "latest", auto_update = true }
 "npm:cf" = { version = "latest", auto_update = true }
