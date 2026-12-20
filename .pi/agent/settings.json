@@ -2,8 +2,8 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "lastChangelogVersion": "1.10.0",
   "selfUpdateCommand": ["mise", "use", "-g", "npm:{packageName}@{version}"],
-  "defaultProvider": "anthropic",
-  "defaultModel": "claude-opus-5-5",
+  "defaultProvider": "google",
+  "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "low",
   "defaultTools": ["+codemode"],
   "codemode": {
@@ -21,31 +21,31 @@
     "git:github.com/michael-denyer/pstack-claude"
   ],
   "subagents": {
-    "defaultModel": "anthropic/claude-opus-5-5",
+    "defaultModel": "google/gemini-4-neon",
     "defaultThinking": "low",
     "agentOverrides": {
       "scout": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "google/gemini-4-neon",
         "thinking": "low"
       },
       "researcher": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "google/gemini-4-neon",
         "thinking": "low"
       },
       "worker": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "google/gemini-4-neon",
         "thinking": "medium"
       },
       "reviewer": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "google/gemini-4-neon",
         "thinking": "high"
       },
       "oracle": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "google/gemini-4-neon",
         "thinking": "high"
       },
       "delegate": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "google/gemini-4-neon",
         "thinking": "medium"
       }
     }
