@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "model": "Gemini Neon (High)",
+  "showThinking": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.config/agy/statusline.sh",
+    "enabled": true
+  },
+  "trustedWorkspaces": [
+    "/Users/u1aryz/ghq/github-personal/u1aryz",
+    "/Users/u1aryz/.config/dotfiles",
+    "/Users/u1aryz/ghq/github-personal/u1aryz/setup-my-osx"
+  ]
+}

@@ -85,6 +85,8 @@ link .pi/agent/agents/readonly-workflow-reviewer.md "$HOME/.pi/agent/agents/read
 link .pi/agent/extensions/copy-command.ts "$HOME/.pi/agent/extensions/copy-command.ts"
 link .pi/agent/extensions/pi-permission-system/config.json "$HOME/.pi/agent/extensions/pi-permission-system/config.json"
 link .pi/agent/extensions/subagent/config.json "$HOME/.pi/agent/extensions/subagent/config.json"
+link .agy/settings.json "$HOME/.gemini/antigravity-cli/settings.json"
+link .agy/statusline.sh "$HOME/.config/agy/statusline.sh"
 link .ccstatusline/settings.json "$HOME/.config/ccstatusline/settings.json"
 link .claude/settings.json "$HOME/.claude/settings.json"
 link .docker/config.json "$HOME/.docker/config.json"
