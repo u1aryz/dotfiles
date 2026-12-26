@@ -1,4 +1,7 @@
 {
+  "editor": {
+    "renderWhitespace": "all"
+  },
   "terminal": {
     "enabled": true,
     "position": "bottom"
