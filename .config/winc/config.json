@@ -1,0 +1,19 @@
+{
+  "terminal": {
+    "enabled": true,
+    "position": "bottom"
+  },
+  "git": {
+    "enabled": true,
+    "combinedDiff": false
+  },
+  "keyboard": {
+    "shortcuts": {
+      "newWindow": ["shift+cmd+n"]
+    }
+  },
+  "lsp": {
+    "enabled": true
+  },
+  "language": "auto"
+}
