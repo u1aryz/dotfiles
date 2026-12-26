@@ -7,7 +7,7 @@
 	graph = log --graph --all --color --pretty='%x09%C(yellow)%h%Creset %C(green)%cn%Creset %s %C(auto)%d%Creset'
 [core]
 	quotepath = false
-	editor = code --wait --new-window
+	editor = winc --wait --new-instance
 [diff]
 	algorithm = histogram
 [rebase]
